@@ -1,0 +1,17 @@
+# Personal data
+memory/
+sessions/
+.credentials.json
+*.log
+
+# Local
+.env
+.env.local
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.orig

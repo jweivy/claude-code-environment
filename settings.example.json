@@ -1,0 +1,77 @@
+{
+  "_comment": "Copy this to ~/.claude/settings.json. Update paths to match your system. The hooks expect OBSIDIAN_VAULT to be set in your environment.",
+  "env": {},
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit",
+      "Write",
+      "WebFetch",
+      "WebSearch",
+      "Bash(*)",
+      "Agent(*)",
+      "TodoWrite(*)"
+    ],
+    "deny": [
+      "Bash(git push * --force*)",
+      "Bash(git push --force *)",
+      "Bash(sudo *)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf .*)",
+      "Bash(dd *)",
+      "Bash(mkfs *)",
+      "Bash(shutdown *)",
+      "Bash(reboot *)"
+    ],
+    "ask": [],
+    "defaultMode": "auto",
+    "additionalDirectories": [
+      "<PATH-TO-OBSIDIAN-VAULT>",
+      "<PATH-TO-PROJECTS-DIR>"
+    ]
+  },
+  "deniedMcpServers": [
+    {
+      "_comment": "Add MCP servers here that you want installed but disabled by default — frees context budget for the active session",
+      "serverName": "github"
+    }
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 <REPO>/hooks/pre-push-sanitize.py" }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 <REPO>/hooks/session-start-context.py" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 <REPO>/hooks/build-failure-detector.py" },
+          { "type": "command", "command": "python3 <REPO>/hooks/post-commit-logger.py" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 <REPO>/hooks/auto-session-logger.py" }
+        ]
+      }
+    ]
+  },
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "xhigh"
+}
